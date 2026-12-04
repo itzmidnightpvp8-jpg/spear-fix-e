@@ -1,0 +1,25 @@
+name: Build plugin
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build SpearPiercingOff
+        run: mvn --batch-mode -f SpearPiercingOff-1.1.0-Source/SpearPiercingOff-1.1.0/pom.xml package
+      - name: Upload plugin JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpearPiercingOff-1.1.0
+          path: SpearPiercingOff-1.1.0-Source/SpearPiercingOff-1.1.0/target/SpearPiercingOff-1.1.0.jar
