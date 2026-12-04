@@ -1,0 +1,6 @@
+name: MinecartSpearGuard
+version: 1.0.0
+main: com.example.minecartspearguard.MinecartSpearGuard
+api-version: '1.21.11'
+description: Protects all minecart types from spear damage without changing spear mechanics.
+author: OpenAI
